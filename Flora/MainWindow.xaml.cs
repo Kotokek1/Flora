@@ -1,3 +1,4 @@
+
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
@@ -7,17 +8,38 @@ namespace Flora;
 
 public partial class MainWindow : Window
 {
-    private ObservableCollection<Product> products = new();
+    private readonly Database database = new();
+    private readonly ObservableCollection<Product> products = new();
 
     public MainWindow()
     {
         InitializeComponent();
 
-        products.Add(new Product("Красные розы", 250, 50));
-        products.Add(new Product("Тюльпаны", 120, 100));
-        products.Add(new Product("Хризантемы", 180, 35));
-
         ProductsGrid.ItemsSource = products;
+
+        LoadProducts();
+    }
+
+    private void LoadProducts()
+    {
+        products.Clear();
+
+        List<Product> databaseProducts = database.GetProducts();
+
+        if (databaseProducts.Count == 0)
+        {
+            database.AddProduct(new Product("Красные розы", 250, 50));
+            database.AddProduct(new Product("Тюльпаны", 120, 100));
+            database.AddProduct(new Product("Хризантемы", 180, 35));
+
+            databaseProducts = database.GetProducts();
+        }
+
+        foreach (Product product in databaseProducts)
+        {
+            products.Add(product);
+        }
+
         UpdateCount();
     }
 
@@ -26,10 +48,12 @@ public partial class MainWindow : Window
         if (!ReadFields(out string name, out decimal price, out int quantity))
             return;
 
-        products.Add(new Product(name, price, quantity));
+        Product product = new(name, price, quantity);
 
+        database.AddProduct(product);
+
+        LoadProducts();
         ClearFields();
-        UpdateCount();
     }
 
     private void EditButton_Click(object sender, RoutedEventArgs e)
@@ -47,10 +71,10 @@ public partial class MainWindow : Window
         selected.Price = price;
         selected.Quantity = quantity;
 
-        ProductsGrid.Items.Refresh();
+        database.UpdateProduct(selected);
 
+        LoadProducts();
         ClearFields();
-        UpdateCount();
     }
 
     private void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -69,9 +93,10 @@ public partial class MainWindow : Window
 
         if (result == MessageBoxResult.Yes)
         {
-            products.Remove(selected);
+            database.DeleteProduct(selected.Id);
+
+            LoadProducts();
             ClearFields();
-            UpdateCount();
         }
     }
 
@@ -82,8 +107,10 @@ public partial class MainWindow : Window
         if (ProductsGrid.SelectedItem is Product selected)
         {
             NameBox.Text = selected.Name;
+
             PriceBox.Text = selected.Price.ToString(
                 CultureInfo.InvariantCulture);
+
             QuantityBox.Text = selected.Quantity.ToString();
         }
     }
@@ -98,6 +125,7 @@ public partial class MainWindow : Window
         NameBox.Clear();
         PriceBox.Clear();
         QuantityBox.Clear();
+
         ProductsGrid.SelectedItem = null;
     }
 
@@ -145,12 +173,24 @@ public partial class MainWindow : Window
 
 public class Product
 {
+    public int Id { get; set; }
+
     public string Name { get; set; }
+
     public decimal Price { get; set; }
+
     public int Quantity { get; set; }
 
     public Product(string name, decimal price, int quantity)
     {
+        Name = name;
+        Price = price;
+        Quantity = quantity;
+    }
+
+    public Product(int id, string name, decimal price, int quantity)
+    {
+        Id = id;
         Name = name;
         Price = price;
         Quantity = quantity;
