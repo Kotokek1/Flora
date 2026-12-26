@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -81,7 +82,8 @@ public partial class MainWindow : Window
         if (ProductsGrid.SelectedItem is Product selected)
         {
             NameBox.Text = selected.Name;
-            PriceBox.Text = selected.Price.ToString();
+            PriceBox.Text = selected.Price.ToString(
+                CultureInfo.InvariantCulture);
             QuantityBox.Text = selected.Quantity.ToString();
         }
     }
@@ -89,7 +91,6 @@ public partial class MainWindow : Window
     private void ClearButton_Click(object sender, RoutedEventArgs e)
     {
         ClearFields();
-        ProductsGrid.SelectedItem = null;
     }
 
     private void ClearFields()
@@ -115,7 +116,13 @@ public partial class MainWindow : Window
             return false;
         }
 
-        if (!decimal.TryParse(PriceBox.Text, out price) || price < 0)
+        string priceText = PriceBox.Text.Trim().Replace(',', '.');
+
+        if (!decimal.TryParse(
+                priceText,
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out price) || price < 0)
         {
             MessageBox.Show("Введите корректную цену.");
             return false;
@@ -139,9 +146,7 @@ public partial class MainWindow : Window
 public class Product
 {
     public string Name { get; set; }
-
     public decimal Price { get; set; }
-
     public int Quantity { get; set; }
 
     public Product(string name, decimal price, int quantity)
