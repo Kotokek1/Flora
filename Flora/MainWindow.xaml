@@ -11,7 +11,6 @@
 
     <Window.Resources>
         <SolidColorBrush x:Key="Green" Color="#315C45"/>
-        <SolidColorBrush x:Key="LightGreen" Color="#E8F0E9"/>
         <SolidColorBrush x:Key="TextDark" Color="#25352B"/>
         <SolidColorBrush x:Key="TextGray" Color="#849087"/>
 
@@ -26,6 +25,25 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
+
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Background" Value="#315C45"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="9,7"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#DDE4DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
     </Window.Resources>
 
     <Grid>
@@ -34,10 +52,9 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Боковая панель -->
+        <!-- Боковое меню -->
         <Border Grid.Column="0" Background="White">
             <DockPanel Margin="22">
-
                 <StackPanel DockPanel.Dock="Top">
                     <TextBlock Text="FLORA"
                                FontSize="29"
@@ -57,13 +74,13 @@
                                Margin="7,0,0,12"/>
 
                     <Button Content="Главная"
+                            Style="{StaticResource MenuButton}"/>
+
+                    <Button Content="Товары"
                             Style="{StaticResource MenuButton}"
                             Background="#E8F0E9"
                             Foreground="#315C45"
                             FontWeight="SemiBold"/>
-
-                    <Button Content="Товары"
-                            Style="{StaticResource MenuButton}"/>
 
                     <Button Content="Склад"
                             Style="{StaticResource MenuButton}"/>
@@ -87,8 +104,7 @@
                             Style="{StaticResource MenuButton}"/>
                 </StackPanel>
 
-                <StackPanel DockPanel.Dock="Bottom"
-                            VerticalAlignment="Bottom">
+                <StackPanel DockPanel.Dock="Bottom">
                     <Border Height="1"
                             Background="#EDF0ED"
                             Margin="0,15,0,18"/>
@@ -97,138 +113,143 @@
                                FontSize="12"
                                Foreground="{StaticResource TextGray}"/>
                 </StackPanel>
-
             </DockPanel>
         </Border>
 
         <!-- Основная область -->
         <ScrollViewer Grid.Column="1"
                       VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="35">
 
-            <StackPanel Margin="38,30">
+                <TextBlock Text="Каталог товаров"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextDark}"/>
 
-                <!-- Заголовок -->
-                <Grid Margin="0,0,0,30">
-                    <StackPanel>
-                        <TextBlock Text="Главная"
-                                   FontSize="30"
-                                   FontWeight="SemiBold"
-                                   Foreground="{StaticResource TextDark}"/>
+                <TextBlock Text="Добавление и управление товарами магазина"
+                           FontSize="14"
+                           Foreground="{StaticResource TextGray}"
+                           Margin="0,7,0,25"/>
 
-                        <TextBlock Text="Обзор работы цветочного магазина"
-                                   FontSize="14"
-                                   Foreground="{StaticResource TextGray}"
-                                   Margin="0,7,0,0"/>
-                    </StackPanel>
-                </Grid>
-
-                <!-- Статистика -->
-                <UniformGrid Columns="3" Margin="0,0,0,28">
-
-                    <Border Background="White"
-                            CornerRadius="12"
-                            Padding="22"
-                            Margin="0,0,12,0">
-                        <StackPanel>
-                            <TextBlock Text="ТОВАРЫ"
-                                       FontSize="11"
-                                       Foreground="{StaticResource TextGray}"/>
-
-                            <TextBlock Text="0"
-                                       FontSize="32"
-                                       FontWeight="SemiBold"
-                                       Foreground="{StaticResource TextDark}"
-                                       Margin="0,10,0,0"/>
-
-                            <TextBlock Text="Позиций в каталоге"
-                                       FontSize="12"
-                                       Foreground="{StaticResource TextGray}"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Background="White"
-                            CornerRadius="12"
-                            Padding="22"
-                            Margin="6,0">
-                        <StackPanel>
-                            <TextBlock Text="ЗАКАЗЫ"
-                                       FontSize="11"
-                                       Foreground="{StaticResource TextGray}"/>
-
-                            <TextBlock Text="0"
-                                       FontSize="32"
-                                       FontWeight="SemiBold"
-                                       Foreground="{StaticResource TextDark}"
-                                       Margin="0,10,0,0"/>
-
-                            <TextBlock Text="Всего заказов"
-                                       FontSize="12"
-                                       Foreground="{StaticResource TextGray}"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Background="White"
-                            CornerRadius="12"
-                            Padding="22"
-                            Margin="12,0,0,0">
-                        <StackPanel>
-                            <TextBlock Text="ПРОДАЖИ"
-                                       FontSize="11"
-                                       Foreground="{StaticResource TextGray}"/>
-
-                            <TextBlock Text="0 ₽"
-                                       FontSize="32"
-                                       FontWeight="SemiBold"
-                                       Foreground="{StaticResource Green}"
-                                       Margin="0,10,0,0"/>
-
-                            <TextBlock Text="Общая сумма продаж"
-                                       FontSize="12"
-                                       Foreground="{StaticResource TextGray}"/>
-                        </StackPanel>
-                    </Border>
-
-                </UniformGrid>
-
-                <!-- Последние заказы -->
+                <!-- Форма товара -->
                 <Border Background="White"
                         CornerRadius="12"
-                        Padding="25"
+                        Padding="22"
                         Margin="0,0,0,22">
 
                     <StackPanel>
-                        <TextBlock Text="Последние заказы"
+                        <TextBlock Text="Информация о товаре"
                                    FontSize="19"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource TextDark}"/>
+                                   Foreground="{StaticResource TextDark}"
+                                   Margin="0,0,0,18"/>
 
-                        <TextBlock Text="Здесь будут отображаться последние оформленные заказы."
-                                   FontSize="13"
-                                   Foreground="{StaticResource TextGray}"
-                                   Margin="0,12,0,0"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <TextBlock Text="Название товара"
+                                           Margin="0,0,0,7"
+                                           Foreground="#68776D"/>
+                                <TextBox x:Name="NameBox"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                <TextBlock Text="Цена (₽)"
+                                           Margin="0,0,0,7"
+                                           Foreground="#68776D"/>
+                                <TextBox x:Name="PriceBox"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Количество"
+                                           Margin="0,0,0,7"
+                                           Foreground="#68776D"/>
+                                <TextBox x:Name="QuantityBox"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <WrapPanel Margin="0,18,0,0">
+                            <Button Content="Добавить товар"
+                                    Style="{StaticResource ActionButton}"
+                                    Click="AddButton_Click"
+                                    Margin="0,0,10,0"/>
+
+                            <Button Content="Сохранить изменения"
+                                    Style="{StaticResource ActionButton}"
+                                    Click="EditButton_Click"
+                                    Margin="0,0,10,0"/>
+
+                            <Button Content="Очистить поля"
+                                    Height="40"
+                                    Padding="16,0"
+                                    Background="#E8F0E9"
+                                    Foreground="#315C45"
+                                    BorderThickness="0"
+                                    Click="ClearButton_Click"/>
+                        </WrapPanel>
                     </StackPanel>
-
                 </Border>
 
-                <!-- Остатки -->
+                <!-- Таблица товаров -->
                 <Border Background="White"
                         CornerRadius="12"
-                        Padding="25">
+                        Padding="22">
 
                     <StackPanel>
-                        <TextBlock Text="Контроль остатков"
-                                   FontSize="19"
-                                   FontWeight="SemiBold"
-                                   Foreground="{StaticResource TextDark}"/>
+                        <Grid Margin="0,0,0,18">
+                            <TextBlock Text="Список товаров"
+                                       FontSize="19"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextDark}"/>
 
-                        <TextBlock Text="Здесь будет отображаться информация о товарах на складе."
-                                   FontSize="13"
-                                   Foreground="{StaticResource TextGray}"
-                                   Margin="0,12,0,0"/>
+                            <TextBlock x:Name="CountText"
+                                       Text="Товаров: 0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextGray}"/>
+                        </Grid>
+
+                        <DataGrid x:Name="ProductsGrid"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  SelectionMode="Single"
+                                  SelectionChanged="ProductsGrid_SelectionChanged"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  RowHeight="42"
+                                  ColumnHeaderHeight="40"
+                                  BorderThickness="0"
+                                  Background="White">
+
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Название"
+                                                    Binding="{Binding Name}"
+                                                    Width="*"/>
+
+                                <DataGridTextColumn Header="Цена"
+                                                    Binding="{Binding Price, StringFormat={}{0:N2} ₽}"
+                                                    Width="150"/>
+
+                                <DataGridTextColumn Header="Количество"
+                                                    Binding="{Binding Quantity}"
+                                                    Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Button Content="Удалить выбранный товар"
+                                Style="{StaticResource ActionButton}"
+                                HorizontalAlignment="Left"
+                                Background="#A64B4B"
+                                Margin="0,18,0,0"
+                                Click="DeleteButton_Click"/>
                     </StackPanel>
-
                 </Border>
-
             </StackPanel>
         </ScrollViewer>
     </Grid>
