@@ -85,17 +85,12 @@
                             Margin="0,0,0,8"
                             Click="StockButton_Click"/>
 
-                    <Button Content="Заказы"
-                            Background="#F0F3EF"
-                            Foreground="#303A32"
-                            HorizontalContentAlignment="Left"
-                            Margin="0,0,0,8"/>
-
                     <Button Content="Продажи"
                             Background="#F0F3EF"
                             Foreground="#303A32"
                             HorizontalContentAlignment="Left"
-                            Margin="0,0,0,8"/>
+                            Margin="0,0,0,8"
+                            Click="SalesButton_Click"/>
 
                     <Button Content="Доставка"
                             Background="#F0F3EF"

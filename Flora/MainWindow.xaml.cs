@@ -165,7 +165,7 @@ public partial class MainWindow : Window
         return true;
     }
 
-        private void UpdateCount()
+    private void UpdateCount()
     {
         CountText.Text = $"Товаров: {products.Count}";
     }
@@ -178,6 +178,16 @@ public partial class MainWindow : Window
         };
 
         stockWindow.ShowDialog();
+    }
+
+    private void SalesButton_Click(object sender, RoutedEventArgs e)
+    {
+        SalesWindow salesWindow = new()
+        {
+            Owner = this
+        };
+
+        salesWindow.ShowDialog();
     }
 }
 
