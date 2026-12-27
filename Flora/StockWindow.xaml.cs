@@ -60,11 +60,13 @@ public partial class StockWindow : Window
     {
         string search = SearchBox.Text.Trim();
 
-        StockGrid.ItemsSource = products
+        var filteredProducts = products
             .Where(product =>
                 product.Name.Contains(
                     search,
                     StringComparison.OrdinalIgnoreCase))
             .ToList();
+
+        StockGrid.ItemsSource = filteredProducts;
     }
 }
