@@ -10,7 +10,7 @@ public class Database
 
     public Database()
     {
-        string databasePath = Path.Combine(
+        string databasePath = System.IO.Path.Combine(
             AppDomain.CurrentDomain.BaseDirectory,
             "flora.db");
 
