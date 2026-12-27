@@ -48,6 +48,15 @@ public class Database
                 UnitPrice REAL NOT NULL,
                 TotalPrice REAL NOT NULL,
                 FOREIGN KEY (SaleId) REFERENCES Sales(Id)
+            );
+
+            CREATE TABLE IF NOT EXISTS Deliveries (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                SaleId INTEGER NOT NULL,
+                Address TEXT NOT NULL,
+                DeliveryDate TEXT NOT NULL,
+                Status TEXT NOT NULL,
+                FOREIGN KEY (SaleId) REFERENCES Sales(Id)
             );";
 
         using var command = new SqliteCommand(sql, connection);
@@ -414,5 +423,65 @@ public class Database
         }
 
         return sale;
+    }
+
+    // ДОСТАВКА
+
+    public void AddDelivery(Delivery delivery)
+    {
+        using var connection = GetConnection();
+        connection.Open();
+
+        string sql = @"
+            INSERT INTO Deliveries
+                (SaleId, Address, DeliveryDate, Status)
+            VALUES
+                (@saleId, @address, @date, @status);";
+
+        using var command = new SqliteCommand(sql, connection);
+
+        command.Parameters.AddWithValue("@saleId", delivery.SaleId);
+        command.Parameters.AddWithValue("@address", delivery.Address);
+        command.Parameters.AddWithValue(
+            "@date",
+            delivery.DeliveryDate.ToString(
+                "O", CultureInfo.InvariantCulture));
+        command.Parameters.AddWithValue(
+            "@status", "Ожидает доставки");
+
+        command.ExecuteNonQuery();
+    }
+
+    public List<Delivery> GetDeliveries()
+    {
+        var deliveries = new List<Delivery>();
+
+        using var connection = GetConnection();
+        connection.Open();
+
+        string sql = @"
+            SELECT Id, SaleId, Address, DeliveryDate, Status
+            FROM Deliveries
+            ORDER BY Id DESC;";
+
+        using var command = new SqliteCommand(sql, connection);
+        using var reader = command.ExecuteReader();
+
+        while (reader.Read())
+        {
+            deliveries.Add(new Delivery
+            {
+                Id = reader.GetInt32(0),
+                SaleId = reader.GetInt32(1),
+                Address = reader.GetString(2),
+                DeliveryDate = DateTime.Parse(
+                    reader.GetString(3),
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.RoundtripKind),
+                Status = reader.GetString(4)
+            });
+        }
+
+        return deliveries;
     }
 }

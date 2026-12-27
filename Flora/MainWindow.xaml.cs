@@ -191,6 +191,16 @@ public partial class MainWindow : Window
 
         LoadProducts();
     }
+
+    private void DeliveryButton_Click(object sender, RoutedEventArgs e)
+    {
+        DeliveryWindow deliveryWindow = new()
+        {
+            Owner = this
+        };
+
+        deliveryWindow.ShowDialog();
+    }
 }
 
 public class Product
@@ -205,6 +215,7 @@ public class Product
 
     public Product(string name, decimal price, int quantity)
     {
+        Id = 0;
         Name = name;
         Price = price;
         Quantity = quantity;
