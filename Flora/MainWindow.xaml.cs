@@ -188,6 +188,8 @@ public partial class MainWindow : Window
         };
 
         salesWindow.ShowDialog();
+
+        LoadProducts();
     }
 }
 
